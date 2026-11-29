@@ -1,0 +1,25 @@
+name: HTML Checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-html:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Verify HTML content
+        run: |
+          test -f index.html
+          grep -q '<button>YES</button>' index.html
+          grep -q '<button>NO</button>' index.html
+          grep -q 'Market Details' index.html
