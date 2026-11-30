@@ -2,4 +2,6 @@ function calculateNoPrice(yesPrice) {
     return 100 - yesPrice;
 }
 
-module.exports = { calculateNoPrice };
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { calculateNoPrice };
+}

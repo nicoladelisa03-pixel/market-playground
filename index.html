@@ -9,7 +9,11 @@
 
     <h2>Bitcoin raggiungerà $150.000 entro il 2027?</h2>
 
-    <p>Probabilità YES: 42%</p>
+    <label for="yes-slider">Prezzo YES:</label>
+    <input type="range" id="yes-slider" min="0" max="100" value="42">
+
+    <p>Probabilità YES: <span id="yes-price">42</span>%</p>
+    <p>Probabilità NO: <span id="no-price">58</span>%</p>
     <p>Volume: $12.500</p>
 
     <button>YES</button>
@@ -21,6 +25,21 @@
     <p>Resolution Date: December 31, 2027</p>
     <p>This is a simulated prediction market.</p>
 </section>
+
+    <script src="price.js"></script>
+
+    <script>
+        const slider = document.getElementById('yes-slider');
+        const yesDisplay = document.getElementById('yes-price');
+        const noDisplay = document.getElementById('no-price');
+
+        slider.addEventListener('input', () => {
+            const yesPrice = Number(slider.value);
+
+            yesDisplay.textContent = yesPrice;
+            noDisplay.textContent = calculateNoPrice(yesPrice);
+        });
+    </script>
 
 </body>
 </html>
