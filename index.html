@@ -33,12 +33,25 @@
         const yesDisplay = document.getElementById('yes-price');
         const noDisplay = document.getElementById('no-price');
 
-        slider.addEventListener('input', () => {
+        const savedPrice = localStorage.getItem('yesPrice');
+
+        if (savedPrice !== null) {
+            slider.value = savedPrice;
+        }
+
+        function updatePrices() {
             const yesPrice = Number(slider.value);
 
             yesDisplay.textContent = yesPrice;
             noDisplay.textContent = calculateNoPrice(yesPrice);
+        }
+
+        slider.addEventListener('input', () => {
+            updatePrices();
+            localStorage.setItem('yesPrice', slider.value);
         });
+
+        updatePrices();
     </script>
 
 </body>
