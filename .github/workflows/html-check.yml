@@ -23,3 +23,21 @@ jobs:
           grep -q '<button>YES</button>' index.html
           grep -q '<button>NO</button>' index.html
           grep -q 'Market Details' index.html
+
+  unit-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          package-manager-cache: false
+
+      - name: Run JavaScript tests
+        run: node --test price.test.js
