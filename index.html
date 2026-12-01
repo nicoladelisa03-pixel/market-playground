@@ -15,6 +15,7 @@
     <p>Probabilità YES: <span id="yes-price">42</span>%</p>
     <p>Probabilità NO: <span id="no-price">58</span>%</p>
     <p>Volume: $12.500</p>
+    <p id="server-data">Caricamento dati dal server...</p>
 
     <button>YES</button>
     <button>NO</button>
@@ -52,6 +53,30 @@
         });
 
         updatePrices();
+
+        slider.addEventListener('change', () => {
+            fetch('/api/market', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    yesPrice: Number(slider.value)
+                })
+            })
+            .then(response => response.json())
+            .then(market => {
+                document.getElementById('server-data').textContent =
+                    `Dati dal server: YES ${market.yesPrice}%, NO ${market.noPrice}%`;
+            });
+        });
+
+        fetch('/api/market')
+            .then(response => response.json())
+            .then(market => {
+                document.getElementById('server-data').textContent =
+                    `Dati dal server: YES ${market.yesPrice}%, NO ${market.noPrice}%`;
+            });
     </script>
 
 </body>

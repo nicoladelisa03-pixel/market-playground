@@ -41,3 +41,18 @@ jobs:
 
       - name: Run JavaScript tests
         run: node --test price.test.js
+
+      - name: Run API integration tests
+        run: |
+          node server.js &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+          for i in 1 2 3 4 5; do
+            if curl -fsS http://localhost:3000/api/market > /dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+
+          node --test api.test.js
