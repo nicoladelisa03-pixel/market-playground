@@ -1,0 +1,11 @@
+# Local database
+market.db
+market.db-journal
+market.db-wal
+market.db-shm
+
+# Dependencies
+node_modules/
+
+# macOS
+.DS_Store
